@@ -29,6 +29,20 @@ export const resources: ResourceDefinition[] = [
     visibleWhen: { kind: 'upgradePurchased', upgradeId: 'tomeOfTides' },
   },
   {
+    id: 'stoneCores',
+    name: localizedKey('game:resource.stoneCores.name'),
+    description: localizedKey('game:resource.stoneCores.description'),
+    initial: 0,
+    visibleWhen: { kind: 'upgradePurchased', upgradeId: 'tomeOfStone' },
+  },
+  {
+    id: 'stormSparks',
+    name: localizedKey('game:resource.stormSparks.name'),
+    description: localizedKey('game:resource.stormSparks.description'),
+    initial: 0,
+    visibleWhen: { kind: 'upgradePurchased', upgradeId: 'tomeOfStorms' },
+  },
+  {
     id: 'runicEssence',
     name: localizedKey('game:resource.runicEssence.name'),
     description: localizedKey('game:resource.runicEssence.description'),

@@ -11,7 +11,7 @@ import { messages } from './i18n/index.js';
 export const mageApprentice: GameDefinition = {
   meta: {
     id: 'mage-apprentice',
-    version: '0.1.0',
+    version: '0.2.0',
     defaultLocale: 'fr',
     supportedLocales: ['fr', 'en'],
   },

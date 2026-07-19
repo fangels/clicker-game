@@ -25,9 +25,16 @@ export const UpgradePanel = () => {
   return (
     <ul className={styles.list}>
       {upgrades.map((u) => {
-        const purchased = (state.upgrades[u.id] ?? 0) >= 1;
+        const count = state.upgrades[u.id] ?? 0;
+        const max =
+          u.repeatable === true
+            ? Number.POSITIVE_INFINITY
+            : typeof u.repeatable === 'object'
+              ? u.repeatable.max
+              : 1;
+        const maxed = count >= max;
         const canBuy =
-          !purchased &&
+          !maxed &&
           (!u.purchasableWhen || evaluateCondition(u.purchasableWhen, state, defs)) &&
           u.cost.every((c) => (state.resources[c.resourceId] ?? ZERO).gte(toDecimal(c.amount)));
 
@@ -35,7 +42,14 @@ export const UpgradePanel = () => {
           <li key={u.id} className={styles.item}>
             <div className={styles.head}>
               <span className={styles.name}>{t(u.name)}</span>
-              {purchased ? <span className={styles.owned}>{t('ui:purchased')}</span> : null}
+              {maxed ? (
+                <span className={styles.owned}>{t('ui:purchased')}</span>
+              ) : count > 0 ? (
+                <span className={styles.owned}>
+                  {t('ui:level')} {count}
+                  {Number.isFinite(max) ? `/${max}` : ''}
+                </span>
+              ) : null}
             </div>
             {u.description ? <p className={styles.desc}>{t(u.description)}</p> : null}
             <div className={styles.meta}>
